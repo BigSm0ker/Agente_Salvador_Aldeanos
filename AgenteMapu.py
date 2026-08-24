@@ -25,11 +25,11 @@ class AgenteMapu(AgenteBuscador):
         p_der = 3 - p
         v_der = 3 - v
 
-        # Restriccion orilla izquierda
+       
         if p > 0 and p < v:
             return False
 
-        # Restriccion orilla derecha
+        
         if p_der > 0 and p_der < v_der:
             return False
 
@@ -42,16 +42,15 @@ class AgenteMapu(AgenteBuscador):
         p, v, b = estado
         hijos = []
 
-        # Posibles tripulaciones en el bote: (pacificos, verdugos)
-        # Capacidad del bote: minimo 1 persona, maximo 2 personas
+        
         movimientos = [(1, 0), (2, 0), (0, 1), (0, 2), (1, 1)]
 
         for p_mov, v_mov in movimientos:
-            if b == 1:  # Bote en la izquierda -> cruza a la derecha
+            if b == 1:  
                 nuevo_p = p - p_mov
                 nuevo_v = v - v_mov
                 nuevo_b = 0
-            else:  # Bote en la derecha -> cruza a la izquierda
+            else: 
                 nuevo_p = p + p_mov
                 nuevo_v = v + v_mov
                 nuevo_b = 1
@@ -123,7 +122,7 @@ class AgenteMapu(AgenteBuscador):
         while frontera:
             if self.tecnica == "profundidad":
                 camino = frontera.pop()
-            else:  # amplitud (BFS por defecto)
+            else:  
                 camino = frontera.pop(0)
 
             nodo = camino[-1]
